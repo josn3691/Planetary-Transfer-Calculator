@@ -1,6 +1,6 @@
-# When's the cheapest time to leave for another planet?
+# When's the cheapest time to leave for Mars?
 
-Pick any two planets (Mercury-Neptune) + a range of departure dates, and this program finds the best day to leave. Earth to Mars is the worked example. We measure the cost as **Δv**, the total change in velocity the engine has to supply (more Δv = more fuel). A transfer needs two burns:
+Pick any two planets (Mercury through Neptune) and a range of departure dates, and this program finds the best day to leave. Earth to Mars is the worked example below. We measure the cost as **Δv**, the total change in velocity the engine has to supply (more Δv = more fuel). A transfer needs two burns:
 
 - **Departure:** leave a circular orbit 300 km above the origin planet and head out onto the transfer orbit.
 - **Capture:** at the other end, brake into a circular orbit 300 km above the target planet. Arrive too fast and this burn gets expensive.
