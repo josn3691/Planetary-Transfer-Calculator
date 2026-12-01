@@ -1,6 +1,6 @@
 # When's the cheapest time to launch a rocket toward another planet?
 
-Pick two planets and a range of departure dates, then the program finds the best day to leave. Below is an example finding Earth to Mars. **Δv**, the total change in velocity the engine has to supply (more Δv = more fuel), is used as out cost. For a standard transfer two burns are needed:
+Pick two planets and a range of departure dates, then the program finds the best day to leave. Below is an example finding Earth to Mars. **Δv**, the total change in velocity the engine has to supply (more Δv = more fuel), is used as the cost. For a standard transfer two burns are needed:
 
 - **Departure:** puts the rocket in a circular orbit 300 km above the origin planet. Then, it launches itself toward the target planet
 - **Capture:** At the target planet, brake into a circular orbit 300 km above the target planet. 
@@ -19,11 +19,11 @@ This is a **porkchop plot**. The x-axis is the day we leave Earth, and the y-axi
 | -------- | ---------- | ---------- | ----------- | --------- | ---------- |
 | Cheapest | 2028-11-25 | 2029-09-18 | 297 days    | 5.87 km/s | 73.5 %     |
 
-Flying faster = more fuel. In the plot below every dot is a trip colored by departure date. The black line is the cheapest option at each travel time. Trimming the trip from 297 days to about 200 days takes the propellant from 73.5% to about 81%, or from 5.87 km/s to roughly 7.3 km/s. Trips much longer than the cheapest one cost more too due to their length. This leads to a curve that is a U shape with the optimal star at the bottom.
+Flying faster = more fuel. In the plot every dot is a trip colored by its departure date. The black line is the cheapest option at each travel time. Trips much longer than the cheapest option cost more too due to their length. This leads to a curve that is a U shape with the optimal star at the bottom.
 
 [![travel time vs fuel](figures/earth_mars_tof_vs_fuel.png)](figures/earth_mars_tof_vs_fuel.png)
 
-This cheapest trip plotted in 3D. The gold arc is the spacecraft's path. The circles mark where the planets are when we leave (Earth) and when we arrive (Mars), and the crosses mark where they are at the other end of the trip.
+This cheapest trip plotted in 3D. The arc is the spacecraft's path and the circles show where the planets are when we leave/arrive. The crosses also show where they are at the other end of the trip.
 
 [![transfer](figures/earth_mars_transfer_3d.png)](figures/earth_mars_transfer_3d.png)
 
@@ -35,30 +35,30 @@ This cheapest trip plotted in 3D. The gold arc is the spacecraft's path. The cir
 
 `windows.py` picks reasonable sweep ranges on its own
 
-- `period_days`: how long a planet takes to orbit the Sun.
-- `synodic_days`: the time between launch opportunities. 
-- `hohmann_days`: the travel time of the minimum-energy transfer.
-- `default_settings`: turns those into a departure window.
+- `period_days`: how long a planet takes to orbit the Sun
+- `synodic_days`: the time between launch opportunities.
+- `hohmann_days`: the travel time of the minimum-energy transfer
+- `default_settings`: turns those into a departure window
 
 `horizons.py` downloads real data.
 
-- `fetch_ephemeris`: asks JPL Horizons for daily Sun-centered position and velocity, and caches the answer in `data/` so it only downloads once.
-- `Ephemeris.at`: looks up a planet's position and velocity on a given day.
+- `fetch_ephemeris`: asks JPL Horizons for the daily position and velocity and puts the answer in `data/` so it doesn't download more than once
+- `Ephemeris.at`: looks up a planet's position and velocity on a given day
 
-`kepler.py` moves things along orbits.
+`kepler.py` moves things along orbits
 
-- `stumpff_c`, `stumpff_s`: helper functions that let one set of equations handle every orbit shape.
-- `propagate`: given a position and velocity.
-- `orbit_period`: how long one full orbit takes.
+- `stumpff_c`, `stumpff_s`: functions that let one set of equations handle every orbit shape
+- `propagate`: given a position and velocity
+- `orbit_period`: how long one full orbit takes
 
-`lambert.py` solves **Lambert's problem**: given where we start, where we need to end up, and how long we have, what velocity do we need at the start/what velocity do we arrive with? This is solved with the universal-variable method and a bisection search. 
+`lambert.py` solves **Lambert's problem**: given where we start, where we need to end up, and how long we have, what velocity do we need at the start/what velocity do we arrive with? This is solved with the universal-variable method and a bisection search.
 
-`sweep.py` contains the actual sweep, it has no single target just departure date and travel time and tries every single combination. 
+`sweep.py` contains the actual sweep, it has no single target just departure date and travel time and tries every single combination.
 
-- `burn_dv`: the Δv to leave/be captured into and a circular orbit given the speed left over after escaping the planet's gravity.
-- `propellant_fraction`: turns Δv into the fraction of the spacecraft that must be fuel using the rocket equation.
-- `run_sweep`: for every departure date and travel time, look up both planets, solve Lambert, compute both burns, and store the results in a grid.
-- `find_optimum`: the cell in that grid with the lowest total Δv.
+- `burn_dv`: the Δv to leave/be captured into and a circular orbit given the speed left over after escaping the planet's gravity
+- `propellant_fraction`: turns Δv into the fraction of the spacecraft that must be fuel using the rocket equation
+- `run_sweep`: for every departure date and travel time, look up both planets, solve Lambert, compute both burns, and store the results in a grid
+- `find_optimum`: the cell in that grid with the lowest total Δv
 
 `plots.py` draws the three plots: `porkchop`, `tof_vs_fuel`, and `transfer_3d`.
 
@@ -67,7 +67,7 @@ Simplifications we made:
 - We use circular orbits for simplicity despite a real mission using elliptical captures
 - The spacecraft only accounts for the Sun's gravity during the trip
 - Transfers go the same direction the planets orbit and make less than one full revolution around the Sun. There are no gravity assists as that would make things way more complicated. (This will lead to extremely long times on far away planets, the math is right, just not the optimal approach)
-- Fuel use = an engine with a specific impulse of 450 s (hydrogen and oxygen). 
+- Fuel use = an engine with a specific impulse of 450 s (hydrogen and oxygen)
 
 ## Running the code in Colab
 
@@ -87,7 +87,7 @@ for f in sorted(glob.glob("output/*.png")):
     display(Image(f))
 ```
 
-When the code is ran a box appears asking for the origin planet, the destination planet, and the earliest departure date. 
+When the code is ran a box appears asking for the origin planet, the destination planet, and the earliest departure date
 
 You can skip the prompts by using flags instead:
 
