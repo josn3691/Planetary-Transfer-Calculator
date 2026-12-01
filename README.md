@@ -73,7 +73,7 @@ Simplifications we made:
 
 ```
 !git clone https://github.com/josn3691/Planetary-Transfer-Calculator
-%cd Planetary-Transfer-Calculator
+%cd Planetary-Transfer-Calculator # Only need to run this section once
 
 !pip install -r requirements.txt
 !rm -rf output
