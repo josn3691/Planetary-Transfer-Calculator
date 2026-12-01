@@ -66,7 +66,7 @@ Simplifications we made:
 
 - We use circular orbits for simplicity despite a real mission using elliptical captures
 - The spacecraft only accounts for the Sun's gravity during the trip
-- Transfers go the same direction the planets orbit and make less than one full revolution around the Sun. There are no gravity assists as that would make things way more complicated.
+- Transfers go the same direction the planets orbit and make less than one full revolution around the Sun. There are no gravity assists as that would make things way more complicated. (This will lead to extremely long times on far away planets, the math is right, just not the optimal approach)
 - Fuel use = an engine with a specific impulse of 450 s (hydrogen and oxygen). 
 
 ## Running the code in Colab
