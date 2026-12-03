@@ -25,7 +25,7 @@ Flying faster = more fuel. In the plot every dot is a trip colored by its depart
 
 This cheapest trip plotted in 3D. The arc is the spacecraft's path and the circles show where the planets are when we leave/arrive. The crosses also show where they are at the other end of the trip.
 
-[![transfer](https://github.com/josn3691/Planetary-Transfer-Calculator/raw/main/figures/earth_mars_transfer_3d.png?v=1)](https://github.com/josn3691/Planetary-Transfer-Calculator/blob/main/figures/earth_mars_transfer_3d.png)
+[![transfer](https://github.com/josn3691/Planetary-Transfer-Calculator/raw/main/figures/earth_mars_transfer_3d.png?v=3)](https://github.com/josn3691/Planetary-Transfer-Calculator/blob/main/figures/earth_mars_transfer_3d.png)
 
 ## How it works
 
