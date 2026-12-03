@@ -1,4 +1,4 @@
-# When's the cheapest time to launch a rocket toward another planet?
+# When is the cheapest time to launch a rocket toward another planet?
 
 Pick two planets and a range of departure dates, then the program finds the best day to leave. Below is an example finding Earth to Mars. **Δv**, the total change in velocity the engine has to supply (more Δv = more fuel), is used as the cost. For a standard transfer two burns are needed:
 
