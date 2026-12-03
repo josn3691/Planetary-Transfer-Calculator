@@ -21,11 +21,11 @@ This is a **porkchop plot**. The x-axis is the day we leave Earth, and the y-axi
 
 Flying faster = more fuel. In the plot every dot is a trip colored by its departure date. The black line is the cheapest option at each travel time. Trips much longer than the cheapest option cost more too due to their length. This leads to a curve that is a U shape with the optimal star at the bottom.
 
-[![travel time vs fuel](figures/earth_mars_tof_vs_fuel.png)](figures/earth_mars_tof_vs_fuel.png?v=2)
+[![travel time vs fuel](https://github.com/josn3691/Planetary-Transfer-Calculator/raw/main/figures/earth_mars_tof_vs_fuel.png?v=2)](https://github.com/josn3691/Planetary-Transfer-Calculator/blob/main/figures/earth_mars_tof_vs_fuel.png)
 
 This cheapest trip plotted in 3D. The arc is the spacecraft's path and the circles show where the planets are when we leave/arrive. The crosses also show where they are at the other end of the trip.
 
-[![transfer](figures/earth_mars_transfer_3d.png)](figures/earth_mars_transfer_3d.png?v=2)
+[![transfer](https://github.com/josn3691/Planetary-Transfer-Calculator/raw/main/figures/earth_mars_transfer_3d.png?v=2)](https://github.com/josn3691/Planetary-Transfer-Calculator/blob/main/figures/earth_mars_transfer_3d.png)
 
 ## How it works
 
@@ -72,8 +72,9 @@ Simplifications we made:
 ## Running the code in Colab
 
 ```
+# Only need to run the clone and cd lines once
 !git clone https://github.com/josn3691/Planetary-Transfer-Calculator
-%cd Planetary-Transfer-Calculator # Only need to run this section once
+%cd Planetary-Transfer-Calculator
 
 !pip install -r requirements.txt
 !rm -rf output
