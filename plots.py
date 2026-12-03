@@ -3,7 +3,7 @@
 Same function signatures as before, plus:
   * simple=True  -> plain-language labels, annotations, minimal clutter (default)
   * simple=False -> closer to the original "expert" look (raw labels, date-coloured scatter, etc.)
-  * transfer_3d is now a top-down 2D view (kept under the old name so existing calls still work)
+  * transfer_3d is the 3D view again (with the readability upgrades); transfer_topdown is the 2D alternative
   * animate_transfer() makes a GIF of the rocket flying while both planets move
 """
 
@@ -312,7 +312,79 @@ def transfer_topdown(state_o, state_t, v_transfer, dep, tof_days, path, origin, 
         plt.close(fig)
 
 
-transfer_3d = transfer_topdown  # old name still works; the view is now a clearer top-down 2D plot
+def transfer_3d(state_o, state_t, v_transfer, dep, tof_days, path, origin, target):
+    """3D heliocentric view with the readability upgrades: dark background, direct labels,
+    day markers, direction arrow, and dotted arcs showing where the planets move during the trip."""
+    r_o, v_o = state_o
+    r_t, v_t = state_t
+    dt = tof_days * 86400
+    co, ct = origin["color"], target["color"]
+    o, t = origin["name"], target["name"]
+    arr_date = dep + timedelta(days=int(round(tof_days)))
+
+    arc = _track(r_o, v_transfer, dt, 200)
+    orbit_o, orbit_t = _orbit_points(r_o, v_o), _orbit_points(r_t, v_t)
+    move_o, move_t = _track(r_o, v_o, dt, 120), _track(r_t, v_t, dt, 120)
+    o_launch, o_arrive, t_launch, t_arrive = move_o[0], move_o[-1], move_t[0], move_t[-1]
+    lim = 1.3 * max(np.abs(orbit_o).max(), np.abs(orbit_t).max())
+
+    with plt.rc_context(_STYLE):
+        fig = plt.figure(figsize=(11, 9), facecolor=SPACE)
+        ax = fig.add_subplot(projection="3d", facecolor=SPACE)
+        ax.set_axis_off()
+
+        ax.plot(*orbit_o.T, color=co, lw=1.2, alpha=0.8)
+        ax.plot(*orbit_t.T, color=ct, lw=1.2, alpha=0.8)
+        ax.plot(*move_o.T, color=co, lw=5, alpha=0.6, ls=(0, (1, 1.5)))
+        ax.plot(*move_t.T, color=ct, lw=5, alpha=0.6, ls=(0, (1, 1.5)))
+        ax.plot(*arc.T, color="gold", lw=3.5)
+        ax.scatter(0, 0, 0, s=500, c="orange")
+
+        mid = len(arc) // 2  # direction arrow
+        ax.quiver(*arc[mid], *(arc[mid + 3] - arc[mid]), length=0.3, normalize=True,
+                  color="gold", lw=3, arrow_length_ratio=0.6)
+
+        for d in range(100, int(tof_days), 100):  # day markers
+            if tof_days - d < 40:
+                continue
+            p = propagate(r_o, v_transfer, d * 86400, MU_SUN)[0] / AU
+            u = np.array([p[0], p[1], 0.0]); u /= np.linalg.norm(u)
+            ax.scatter(*p, s=40, c="white")
+            ax.text(*(p - 0.15 * u), f"Day {d}", color="gold", ha="center", va="center", fontsize=11)
+
+        ax.scatter(*o_launch, s=220, c=co, edgecolors="white", linewidths=1.5, depthshade=False)
+        ax.scatter(*t_arrive, s=220, c=ct, edgecolors="white", linewidths=1.5, depthshade=False)
+        ax.scatter(*t_launch, s=170, facecolors="none", edgecolors=ct, linewidths=2, depthshade=False)
+        ax.scatter(*o_arrive, s=170, facecolors="none", edgecolors=co, linewidths=2, depthshade=False)
+
+        def tag(p, text, size=12, weight="normal", d=0.5, alpha=1.0):
+            u = np.array([p[0], p[1], 0.0]); u /= np.linalg.norm(u)  # push label away from the Sun
+            ax.text(*(p + d * u), text, color="white", ha="center", va="center",
+                    fontsize=size, fontweight=weight, alpha=alpha)
+
+        ax.text(0, 0, -0.12 * lim, "Sun", color="orange", ha="center", fontsize=12)
+        tag(o_launch, f"{o} at launch\n{dep:%b %d, %Y}", weight="bold")
+        tag(t_arrive, f"{t} at arrival\n{arr_date:%b %d, %Y}", weight="bold")
+        tag(t_launch, f"{t} when\nwe launch", size=11, alpha=0.75)
+        tag(o_arrive, f"{o} when\nwe arrive", size=11, alpha=0.75)
+
+        ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_zlim(-0.35 * lim, 0.35 * lim)
+        ax.set_box_aspect((1, 1, 0.35), zoom=1.55)  # z kept to scale, as in the original
+        ax.view_init(elev=38, azim=-62)
+
+        fig.suptitle(f"How we get from {o} to {t}: a {tof_days:.0f}-day trip", color="white",
+                     fontsize=18, fontweight="bold", y=0.93)
+        fig.text(0.5, 0.88, f"Heliocentric ecliptic frame. We aim where {t} will be, not where it is now.",
+                 ha="center", color="0.8", fontsize=12, style="italic")
+        fig.text(0.98, 0.03, "1 AU = average distance from Earth to the Sun", ha="right", color="0.6", fontsize=10)
+
+        handles = [Line2D([], [], color="gold", lw=3.5, label="Rocket's path"),
+                   Line2D([], [], color="0.8", lw=1.2, label="Planet orbits"),
+                   Line2D([], [], color="0.8", lw=5, ls=(0, (1, 1.5)), label="Where the planets move during the trip")]
+        ax.legend(handles=handles, loc="lower left", facecolor=SPACE, edgecolor="0.4", labelcolor="white")
+
+        fig.savefig(path, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
+        plt.close(fig)
 
 
 def animate_transfer(state_o, state_t, v_transfer, dep, tof_days, path, origin, target,
