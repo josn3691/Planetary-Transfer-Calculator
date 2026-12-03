@@ -11,7 +11,7 @@ What we're sweeping for is figuring out when to leave and how long we're willing
 
 This example is from Earth to Mars, searching departures from 2026-11-30 to early 2029.
 
-[![porkchop](figures/earth_mars_porkchop.png)](figures/earth_mars_porkchop.png)
+![porkchop](https://github.com/josn3691/Planetary-Transfer-Calculator/raw/main/figures/earth_mars_porkchop.png?v=2)
 
 This is a **porkchop plot**. The x-axis is the day we leave Earth, and the y-axis is the day we arrive at Mars. The color is the total Δv (yellow being cheapest). The dashed lines are trips of equal length. The star is the cheapest trip in the window. The two bright islands are two launch windows, about 26 months apart, as that's how long it takes for the two planets to be lined up. The left trip is cut off by our start date so the best trip we found is in the right-hand window.
 
