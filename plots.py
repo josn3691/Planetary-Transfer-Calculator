@@ -122,8 +122,8 @@ def porkchop(result, best, path, origin, target, simple=True):
         if simple:
             ax.set_xlabel(f"Day you launch from {o}")
             ax.set_ylabel(f"Day you arrive at {t}")
-            ax.set_title(f"When should we leave {o} to reach {t}?", pad=34)
-            ax.text(0.5, 1.02, "Engineers call this a \u201cporkchop plot\u201d. Bluer = cheaper trip.",
+            ax.set_title(f"{o}\u2013{t} launch windows: transfer cost by departure and arrival date", pad=34)
+            ax.text(0.5, 1.02, "Porkchop plot of total \u0394v (lower = less propellant). Dashed lines are constant time of flight.",
                     transform=ax.transAxes, ha="center", fontsize=12, style="italic", color="0.3")
             ax.text(0.5, -0.24,
                     "How to read it: pick any spot. Left-to-right is the day you launch, bottom-to-top is the day you land.\n"
@@ -193,10 +193,10 @@ def tof_vs_fuel(result, best, path, origin, target, simple=True, ref_trip=None):
             fin = np.flatnonzero(np.isfinite(env))
             kl, kr = fin[len(fin) // 8], fin[-len(fin) // 8]
             box = dict(boxstyle="round,pad=0.3", fc="white", ec="0.5", alpha=0.9)
-            ax.annotate("Fast trips need\nmuch more fuel", xy=(result.tofs[kl], env[kl]),
+            ax.annotate("Short time of flight:\npropellant cost climbs steeply", xy=(result.tofs[kl], env[kl]),
                         xytext=(10, -75), textcoords="offset points", ha="left", bbox=box,
                         arrowprops=dict(arrowstyle="->", lw=1.5))
-            ax.annotate("Very slow trips cost\nmore fuel again", xy=(result.tofs[kr], env[kr]),
+            ax.annotate("Long time of flight:\ncost rises again", xy=(result.tofs[kr], env[kr]),
                         xytext=(0, -80), textcoords="offset points", ha="center", bbox=box,
                         arrowprops=dict(arrowstyle="->", lw=1.5))
             ax.annotate(f"Sweet spot: about {best_tof:.0f} days,\n{best_pct:.0f}% of the rocket is fuel",
@@ -206,10 +206,10 @@ def tof_vs_fuel(result, best, path, origin, target, simple=True, ref_trip=None):
         ax.set_xlabel("How long the trip takes [days]" if simple else "Travel time [days]")
         ax.set_ylabel("Fuel as % of rocket's launch weight\n(lower is better)" if simple
                       else "Propellant mass fraction [%]")
-        ax.set_title(f"Going to {t} faster costs more fuel" if simple
+        ax.set_title(f"{o}\u2013{t} transfer: propellant cost vs. time of flight" if simple
                      else f"{o} to {t}: travel time vs fuel use", pad=30 if simple else 6)
         if simple:
-            ax.text(0.5, 1.02, f"Each gray dot is one possible trip from {o} to {t}. The black line is the best of them.",
+            ax.text(0.5, 1.02, "Each point is one Lambert solution; the black line is the minimum-propellant frontier at each time of flight.",
                     transform=ax.transAxes, ha="center", fontsize=12, style="italic", color="0.3")
         ax.grid(alpha=0.3)
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, frameon=False)
